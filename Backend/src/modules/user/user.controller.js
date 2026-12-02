@@ -7,7 +7,7 @@ import {
   changeUserPassword
 } from "./user.service.js";
 import {
-  toProfileImageUrl,
+  persistUploadedProfileImage,
   removeUploadedFile,
   removeProfileImageByUrl
 } from "../../middlewares/upload.middleware.js";
@@ -41,16 +41,23 @@ export const getProfile = async (req, res) => {
 };
 
 export const updateProfile = async (req, res) => {
+  let uploadedImageUrl = null;
+
   try {
+    if (req.file) {
+      uploadedImageUrl = await persistUploadedProfileImage(req.file);
+    }
+
     const payload = {
       ...req.validatedBody,
-      ...(req.file && { profileImage: toProfileImageUrl(req.file.filename) })
+      ...(uploadedImageUrl && { profileImage: uploadedImageUrl })
     };
 
     const result = await updateUserProfile(req.user.id, payload);
 
     if (result.error) {
       await removeUploadedFile(req.file?.path);
+      await removeProfileImageByUrl(uploadedImageUrl);
       return res.status(result.statusCode || 400).json({
         success: false,
         message: result.error
@@ -68,6 +75,7 @@ export const updateProfile = async (req, res) => {
     });
   } catch (error) {
     await removeUploadedFile(req.file?.path);
+    await removeProfileImageByUrl(uploadedImageUrl);
     console.error("Update profile error:", error);
 
     return res.status(500).json({

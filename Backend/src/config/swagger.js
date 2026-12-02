@@ -105,6 +105,10 @@ const swaggerSpec = {
   },
   servers: [
     {
+      url: "/",
+      description: "Current Server"
+    },
+    {
       url: `http://localhost:${env.PORT}`,
       description: "Local Backend Server"
     }

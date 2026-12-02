@@ -24,7 +24,8 @@ import {
 import { sendEmail } from "../../services/email.service.js";
 import env from "../../config/env.js";
 import {
-  toProfileImageUrl,
+  persistUploadedProfileImage,
+  removeProfileImageByUrl,
   removeUploadedFile
 } from "../../middlewares/upload.middleware.js";
 
@@ -46,9 +47,13 @@ const clearRefreshCookie = (res) => {
 };
 
 export const register = async (req, res) => {
+  let profileImage = null;
+
   try {
     const { name, email, password, phone } = req.validatedBody;
-    const profileImage = req.file ? toProfileImageUrl(req.file.filename) : null;
+    profileImage = req.file
+      ? await persistUploadedProfileImage(req.file)
+      : null;
 
     const result = await registerUser({
       name,
@@ -60,6 +65,7 @@ export const register = async (req, res) => {
 
     if (result.error) {
       await removeUploadedFile(req.file?.path);
+      await removeProfileImageByUrl(profileImage);
       return res.status(409).json({
         success: false,
         message: result.error
@@ -103,6 +109,7 @@ export const register = async (req, res) => {
 
   } catch (error) {
     await removeUploadedFile(req.file?.path);
+    await removeProfileImageByUrl(profileImage);
     console.error("Register error:", error);
 
     return res.status(500).json({
