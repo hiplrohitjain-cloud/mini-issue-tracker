@@ -10,6 +10,7 @@ import {
 } from "../api/auth.api";
 import { getApiErrorMessage, resolveAssetUrl } from "../api/axios";
 import { useAuth } from "../context/AuthContext";
+import PasswordInput from "../components/common/PasswordInput";
 
 export default function Profile() {
   const { user, updateUser, logout } = useAuth();
@@ -238,8 +239,7 @@ export default function Profile() {
           </div>
 
           <label>Current Password</label>
-          <input
-            type="password"
+          <PasswordInput
             value={passwordForm.currentPassword}
             onChange={(event) => {
               setPasswordForm({
@@ -253,8 +253,7 @@ export default function Profile() {
           />
 
           <label>New Password</label>
-          <input
-            type="password"
+          <PasswordInput
             minLength={8}
             maxLength={72}
             value={passwordForm.newPassword}
@@ -270,8 +269,7 @@ export default function Profile() {
           />
 
           <label>Confirm Password</label>
-          <input
-            type="password"
+          <PasswordInput
             minLength={8}
             maxLength={72}
             value={passwordForm.confirmPassword}

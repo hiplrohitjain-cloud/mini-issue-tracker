@@ -5,6 +5,7 @@ import { Camera, X } from "lucide-react";
 
 import { registerUser } from "../api/auth.api";
 import { getApiErrorMessage } from "../api/axios";
+import PasswordInput from "../components/common/PasswordInput";
 
 export default function Register() {
   const [form, setForm] = useState({
@@ -145,8 +146,7 @@ export default function Register() {
         />
 
         <label>Password</label>
-        <input
-          type="password"
+        <PasswordInput
           minLength={8}
           maxLength={72}
           value={form.password}

@@ -721,6 +721,36 @@ p {
   font-weight: 500;
 }
 
+.password-field {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.password-field input {
+  padding-right: 42px;
+}
+
+.auth-card .password-field .password-toggle-btn,
+.password-field .password-toggle-btn {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: auto;
+  margin-top: 0;
+  padding: 6px;
+  background: transparent;
+  color: #687386;
+  border-radius: 6px;
+}
+
+.auth-card .password-field .password-toggle-btn:hover,
+.password-field .password-toggle-btn:hover {
+  background: #f3f4f6;
+  color: #202938;
+}
+
 /* Task badges, details & dashboard progress */
 
 .task-badges {

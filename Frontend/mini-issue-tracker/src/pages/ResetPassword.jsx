@@ -3,6 +3,7 @@ import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import toast from "react-hot-toast";
 import { resetPassword } from "../api/auth.api";
 import { getApiErrorMessage } from "../api/axios";
+import PasswordInput from "../components/common/PasswordInput";
 
 export default function ResetPassword() {
   const [searchParams] = useSearchParams();
@@ -47,20 +48,20 @@ export default function ResetPassword() {
         <p>Create a new password for your account.</p>
 
         <label>New Password</label>
-        <input
-          type="password"
+        <PasswordInput
           minLength={8}
           value={password}
           onChange={(event) => setPassword(event.target.value)}
+          placeholder="Enter new password"
           required
         />
 
         <label>Confirm Password</label>
-        <input
-          type="password"
+        <PasswordInput
           minLength={8}
           value={confirmPassword}
           onChange={(event) => setConfirmPassword(event.target.value)}
+          placeholder="Confirm new password"
           required
         />
 

@@ -5,6 +5,7 @@ import toast from "react-hot-toast";
 import { resendVerification } from "../api/auth.api";
 import { getApiErrorMessage } from "../api/axios";
 import { useAuth } from "../context/AuthContext";
+import PasswordInput from "../components/common/PasswordInput";
 
 export default function Login() {
   const { login } = useAuth();
@@ -76,8 +77,7 @@ export default function Login() {
         />
 
         <label>Password</label>
-        <input
-          type="password"
+        <PasswordInput
           value={form.password}
           onChange={(event) =>
             setForm({ ...form, password: event.target.value })
