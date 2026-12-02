@@ -1,13 +1,14 @@
 # Mini Issue Tracker Application
 
-A task and issue tracking application built with **Node.js**, **Express**, **PostgreSQL**, and **Prisma**.
+A full-stack task and issue tracking application built with **React (Vite)** on the frontend and **Node.js**, **Express**, **PostgreSQL**, and **Prisma** on the backend.
 
 ## Project Structure
 
 ```text
 mini-issue-tracker/
-├── Backend/    # Express + Prisma REST API (implemented)
-└── Frontend/   # Client application (coming soon)
+├── Backend/                    # Express + Prisma REST API & Swagger Docs
+└── Frontend/
+    └── mini-issue-tracker/     # React + Vite client application
 ```
 
 ---
@@ -100,6 +101,18 @@ The API will run at `http://localhost:5000`. Verify it with:
 GET http://localhost:5000/api/health
 ```
 
+Interactive Swagger API documentation is available at:
+
+```text
+http://localhost:5000/api-docs
+```
+
+Raw OpenAPI 3.0 JSON spec:
+
+```text
+http://localhost:5000/api-docs.json
+```
+
 Uploaded profile images are stored in `Backend/uploads/profile-images/` and served statically under `/uploads/profile-images/<filename>`.
 
 ---
@@ -139,17 +152,53 @@ Uploaded profile images are stored in `Backend/uploads/profile-images/` and serv
 
 ## Frontend Setup & Execution
 
-> **Status:** The `Frontend/` directory is currently empty (`Coming Soon`).
-
-Once the Frontend application is added inside `Frontend/`, run it alongside the Backend:
+### 1. Navigate to the Frontend app folder and install dependencies
 
 ```bash
-cd Frontend
+cd Frontend/mini-issue-tracker
 npm install
 ```
 
-Configure the frontend environment to point to the backend API (for example, `http://localhost:5000/api`) and run on `http://localhost:5173` (matching `CLIENT_URL` and `FRONTEND_URL` in `Backend/.env`):
+### 2. Configure environment variables
 
-```bash
-npm run dev
+Create a `.env` file inside `Frontend/mini-issue-tracker/`:
+
+```env
+VITE_API_URL=http://localhost:5000/api
 ```
+
+Make sure `CLIENT_URL` and `FRONTEND_URL` in `Backend/.env` match the frontend dev server URL (`http://localhost:5173`).
+
+### 3. Available Frontend scripts
+
+- **Start development server (Vite):**
+  ```bash
+  npm run dev
+  ```
+  Opens at `http://localhost:5173`.
+- **Run linter (`oxlint`):**
+  ```bash
+  npm run lint
+  ```
+- **Build for production:**
+  ```bash
+  npm run build
+  ```
+- **Preview production build:**
+  ```bash
+  npm run preview
+  ```
+
+### Frontend Features & Routes
+
+- **Public Routes** (authenticated users are redirected to `/dashboard`):
+  - `/login` — Email/password login with resend-verification support for unverified accounts
+  - `/register` — Account registration with `name`, `email`, `phone`, `password`, and optional `profileImage` upload preview
+  - `/forgot-password` — Request a password reset email
+  - `/reset-password?token=...` — Set a new password using the reset token
+- **Email Verification Route:**
+  - `/verify-email?token=...` — Automatically verifies email tokens and allows resending verification links
+- **Protected Routes** (requires active authenticated session with automatic JWT refresh):
+  - `/dashboard` — Task statistics (`Total`, `Completed`, `Pending`, `In Progress`, `Overdue`) and completion progress bar
+  - `/tasks` — Drag-and-drop Kanban board (`Todo`, `In Progress`, `Done`) with search, status/priority filters, sorting, create/edit modal, and task details modal
+  - `/profile` — Update `name`, `phone`, upload/replace/remove `profileImage`, and change password (`currentPassword`, `newPassword`, `confirmPassword`)

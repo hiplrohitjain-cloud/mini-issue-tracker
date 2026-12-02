@@ -3,6 +3,7 @@
 import {
   getUserProfile,
   updateUserProfile,
+  removeUserProfileImage,
   changeUserPassword
 } from "./user.service.js";
 import {
@@ -72,6 +73,36 @@ export const updateProfile = async (req, res) => {
     return res.status(500).json({
       success: false,
       message: "Unable to update profile"
+    });
+  }
+};
+
+export const deleteProfileImage = async (req, res) => {
+  try {
+    const result = await removeUserProfileImage(req.user.id);
+
+    if (result.error) {
+      return res.status(result.statusCode || 404).json({
+        success: false,
+        message: result.error
+      });
+    }
+
+    if (result.previousProfileImage) {
+      await removeProfileImageByUrl(result.previousProfileImage);
+    }
+
+    return res.status(200).json({
+      success: true,
+      message: "Profile image removed successfully",
+      data: { user: result.user }
+    });
+  } catch (error) {
+    console.error("Delete profile image error:", error);
+
+    return res.status(500).json({
+      success: false,
+      message: "Unable to remove profile image"
     });
   }
 };

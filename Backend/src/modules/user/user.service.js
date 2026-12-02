@@ -64,6 +64,36 @@ export const updateUserProfile = async (userId, data) => {
   };
 };
 
+export const removeUserProfileImage = async (userId) => {
+  const existingUser = await prisma.user.findUnique({
+    where: { id: userId },
+    select: {
+      id: true,
+      profileImage: true
+    }
+  });
+
+  if (!existingUser) {
+    return {
+      error: "User not found",
+      statusCode: 404
+    };
+  }
+
+  const user = await prisma.user.update({
+    where: { id: userId },
+    data: {
+      profileImage: null
+    },
+    select: userProfileSelect
+  });
+
+  return {
+    user,
+    previousProfileImage: existingUser.profileImage
+  };
+};
+
 export const changeUserPassword = async (
   userId,
   { currentPassword, newPassword }

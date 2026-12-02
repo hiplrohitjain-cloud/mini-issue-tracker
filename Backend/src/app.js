@@ -3,8 +3,10 @@ import express from "express";
 import helmet from "helmet";
 import cookieParser from "cookie-parser";
 import morgan from "morgan";
+import swaggerUi from "swagger-ui-express";
 
 import corsMiddleware from "./config/cors.js";
+import swaggerSpec from "./config/swagger.js";
 import { apiLimiter } from "./middlewares/rateLimit.middleware.js";
 import notFoundMiddleware from "./middlewares/notFound.middleware.js";
 import errorMiddleware from "./middlewares/error.middleware.js";
@@ -30,6 +32,26 @@ app.use(express.urlencoded({ extended: true, limit: "10kb" }));
 app.use(cookieParser());
 
 app.use("/uploads", express.static(UPLOADS_ROOT));
+
+app.get("/api-docs.json", (req, res) => {
+  return res.status(200).json(swaggerSpec);
+});
+
+app.use(
+  "/api-docs",
+  (req, res, next) => {
+    res.removeHeader("Content-Security-Policy");
+    next();
+  },
+  swaggerUi.serve,
+  swaggerUi.setup(swaggerSpec, {
+    explorer: true,
+    customSiteTitle: "Mini Issue Tracker API Docs",
+    swaggerOptions: {
+      persistAuthorization: true
+    }
+  })
+);
 
 if (process.env.NODE_ENV !== "production") {
   app.use(morgan("dev"));

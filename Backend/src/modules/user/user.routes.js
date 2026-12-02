@@ -13,6 +13,7 @@ import {
 import {
   getProfile,
   updateProfile,
+  deleteProfileImage,
   changePassword
 } from "./user.controller.js";
 
@@ -34,5 +35,7 @@ router.patch(
   validate(changePasswordSchema),
   changePassword
 );
+
+router.delete("/me/profile-image", deleteProfileImage);
 
 export default router;
